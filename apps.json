@@ -1,1 +1,21 @@
-
+[
+  {
+    "id": "swipestore-utility",
+    "name": "SwipeStore Web Utility",
+    "author": "SwipeStore Team",
+    "description": "A sample web app running smoothly inside SwipeStore.",
+    "category": "Web Apps",
+    "type": "webapp",
+    "url": "https://example.com",
+    "icon": "https://raw.githubusercontent.com/SwipeStore-r/SwipeStore_Cs/main/assets/icon.png"
+  },
+  {
+    "id": "swipestore-desktop",
+    "name": "SwipeStore Client",
+    "author": "SwipeStore Team",
+    "description": "The official desktop release package.",
+    "category": "Desktop Apps",
+    "type": "native",
+    "downloadUrl": "https://github.com/SwipeStore-r/SwipeStore_Cs/releases/latest/download/SwipeStore-Setup-1.0.0.exe"
+  }
+]
