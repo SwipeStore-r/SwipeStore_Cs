@@ -1,1 +1,43 @@
-
+{
+  "name": "swipestore-cs",
+  "version": "1.0.0",
+  "description": "An alternative desktop app marketplace for Windows and Linux.",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder"
+  },
+  "keywords": [
+    "marketplace",
+    "appstore",
+    "electron"
+  ],
+  "author": "SwipeStore",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^28.0.0",
+    "electron-builder": "^24.9.0"
+  },
+  "build": {
+    "appId": "com.swipestore.cs",
+    "productName": "SwipeStore",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*",
+      "assets/**/*",
+      "apps.json",
+      "package.json"
+    ],
+    "win": {
+      "target": ["nsis"],
+      "icon": "assets/icon.png"
+    },
+    "linux": {
+      "target": ["deb"],
+      "category": "Utility",
+      "icon": "assets/icon.png"
+    }
+  }
+}
