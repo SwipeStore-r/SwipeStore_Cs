@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>SwipeStore</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="sidebar">
+    <div class="brand-header">
+      <img src="../assets/icon.png" alt="SwipeStore">
+      <span style="font-size: 1.2rem; font-weight: 700;">SwipeStore</span>
+    </div>
+    <div class="nav-item active" onclick="filterCategory('all')">Browse</div>
+    <div class="nav-item" onclick="filterCategory('webapp')">Web Apps</div>
+    <div class="nav-item" onclick="filterCategory('native')">Desktop Apps</div>
+    <div class="nav-item" onclick="openSubmitModal()">Sources & Submit</div>
+  </div>
+
+  <div class="main-content">
+    <div class="header-banner">
+      <div>
+        <h1 style="margin: 0 0 6px 0; font-size: 1.6rem;">Welcome to SwipeStore</h1>
+        <p style="margin: 0; opacity: 0.9; font-size: 0.95rem;">Alternative app distribution for Windows & Linux.</p>
+      </div>
+    </div>
+
+    <div class="app-grid" id="app-list">
+      <!-- Apps load dynamically here -->
+    </div>
+  </div>
+
+  <script>
+    let allApps = [];
+
+    async function loadStore() {
+      try {
+        // Fetches directly from your GitHub repo's apps.json
+        const res = await fetch('https://raw.githubusercontent.com/SwipeStore-r/SwipeStore_Cs/main/apps.json');
+        allApps = await res.json();
+        renderApps(allApps);
+      } catch (e) {
+        console.error('Failed to load apps.json', e);
+      }
+    }
+
+    function renderApps(apps) {
+      const container = document.getElementById('app-list');
+      container.innerHTML = apps.map(app => `
+        <div class="app-card">
+          <img src="${app.icon}" class="app-icon" alt="${app.name}">
+          <div class="app-info">
+            <h3>${app.name}</h3>
+            <p>${app.description}</p>
+          </div>
+          <button class="get-btn" onclick="launchOrInstall('${app.type}', '${app.url || app.downloadUrl}')">
+            ${app.type === 'webapp' ? 'OPEN' : 'GET'}
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function filterCategory(cat) {
+      document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+      event.target.classList.add('active');
+      if (cat === 'all') return renderApps(allApps);
+      renderApps(allApps.filter(a => a.type === cat));
+    }
+
+    function launchOrInstall(type, targetUrl) {
+      if (type === 'webapp') {
+        // Opens locked web app window without address bar
+        window.open(targetUrl, '_blank', 'nodeIntegration=no');
+      } else {
+        window.location.href = targetUrl;
+      }
+    }
+
+    loadStore();
+  </script>
+</body>
+</html>
